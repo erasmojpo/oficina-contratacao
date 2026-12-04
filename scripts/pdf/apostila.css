@@ -1,0 +1,43 @@
+/* Versão para leitura: desfaz o palco escalado da tela e empilha as páginas de 1600x900. */
+html, body { height: auto; overflow: visible; background: #6b7a70; }
+#paginas { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; }
+
+.pg {
+  width: 1600px; height: 900px; flex: 0 0 auto;
+  background: var(--papel);
+  display: grid; grid-template-rows: 72px 1fr 40px;
+  overflow: hidden; position: relative;
+}
+
+/* Substitui o QR e os contadores ao vivo por uma explicação do que acontecia na tela. */
+.vivo {
+  background: var(--verde-cl); border: 1px solid #bcdcc2; border-left: 6px solid var(--verde);
+  border-radius: var(--raio); padding: 20px 24px;
+}
+.vivo .rot {
+  font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--verde-esc); margin-bottom: 8px;
+}
+.vivo p { font-size: 21px; line-height: 1.35; color: var(--tinta); }
+.vivo p + p { margin-top: 10px; }
+.atv .dir .vivo { font-size: 19px; }
+.atv .dir .vivo p { font-size: 19px; }
+
+/* Página inteira dedicada a um momento ao vivo (cadastro, mural, ranking). */
+.momento { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.momento .vivo { padding: 28px 34px; }
+.momento .vivo p { font-size: 25px; }
+
+/* O gabarito aparece sempre, já que ninguém responde num PDF. */
+.op.certa b { color: var(--verde-esc); font-weight: 800; }
+.resposta { font-size: 19px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--verde-esc); }
+
+.t-rodape .versao { color: #8d978f; font-size: 14px; white-space: nowrap; }
+
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  #paginas { display: block; padding: 0; gap: 0; }
+  .pg { break-after: page; page-break-after: always; box-shadow: none; }
+  .pg:last-child { break-after: auto; page-break-after: auto; }
+}
